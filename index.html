@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Valentine 💗</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #ffe6eb;
+      font-family: Arial, sans-serif;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      text-align: center;
+      max-width: 420px;
+    }
+
+    img {
+      width: 220px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    button {
+      padding: 12px 22px;
+      border: none;
+      border-radius: 25px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    #yes {
+      background: #ff4d6d;
+      color: white;
+      font-size: 18px;
+    }
+
+    #no {
+      background: #ccc;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card" id="card">
+    <img src="minion.png" alt="Minion with heart">
+
+    <h1>Will you be my Valentine?</h1>
+
+    <div class="buttons">
+      <button id="yes">Yes 💗</button>
+      <button id="no">No</button>
+    </div>
+  </div>
+
+  <div class="card hidden" id="finalMessage">
+    <h1>Perfect 💕</h1>
+    <p>
+      Be ready at 7pm.<br>
+      Look pretty (which won’t be difficult).
+    </p>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById("yes");
+    const noBtn = document.getElementById("no");
+    const card = document.getElementById("card");
+    const finalMessage = document.getElementById("finalMessage");
+
+    let yesSize = 18;
+
+    noBtn.addEventListener("click", () => {
+      yesSize += 8;
+      yesBtn.style.fontSize = yesSize + "px";
+      yesBtn.style.padding =
+        (12 + yesSize / 4) + "px " + (22 + yesSize / 2) + "px";
+    });
+
+    yesBtn.addEventListener("click", () => {
+      card.classList.add("hidden");
+      finalMessage.classList.remove("hidden");
+    });
+  </script>
+
+</body>
+</html>
